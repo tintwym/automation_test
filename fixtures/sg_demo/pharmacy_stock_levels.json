@@ -1,0 +1,18 @@
+{
+  "document_type": "pharmacy_inventory_snapshot",
+  "jurisdiction": "SG",
+  "site_sync_id": "DEMO-SITE-PHARM-01",
+  "generated_at_utc": "2026-04-15T05:00:00Z",
+  "lines": [
+    {
+      "item_code": "DEMO-SKU-000901",
+      "label": "Paracetamol 500mg tablet (demonstration stock)",
+      "qty_on_hand": 120
+    },
+    {
+      "item_code": "DEMO-SKU-000905",
+      "label": "Salbutamol 100mcg inhaler (demonstration stock)",
+      "qty_on_hand": 18
+    }
+  ]
+}

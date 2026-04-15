@@ -22,26 +22,17 @@ install_shellcheck() {
 	die "Could not install shellcheck automatically; install it from https://github.com/koalaman/shellcheck"
 }
 
-install_jq() {
-	if command -v jq >/dev/null 2>&1; then
-		log "jq already installed"
-		return 0
-	fi
-	if [[ "$(uname -s)" == "Darwin" ]] && command -v brew >/dev/null 2>&1; then
-		log "Installing jq via Homebrew"
-		brew install jq
-		return 0
-	fi
-	if command -v apt-get >/dev/null 2>&1; then
-		log "Installing jq via apt"
-		sudo apt-get update -y
-		sudo apt-get install -y jq
-		return 0
-	fi
-	die "Could not install jq automatically; see https://jqlang.github.io/jq/download/"
-}
-
 install_shellcheck
-install_jq
 find "${ROOT_DIR}/scripts" -type f -name '*.sh' -exec chmod +x {} +
+if command -v python3 >/dev/null 2>&1; then
+	venv="${ROOT_DIR}/.venv"
+	if [[ ! -x "${venv}/bin/python" ]]; then
+		log "Creating Python venv at ${venv}"
+		python3 -m venv "${venv}"
+	fi
+	log "Installing Python dependencies into venv"
+	"${venv}/bin/pip" install -q -r "${ROOT_DIR}/requirements.txt" || die "pip install failed"
+else
+	log "python3 not found; install Python 3.10+ to run ETL locally"
+fi
 log "Bootstrap complete"
