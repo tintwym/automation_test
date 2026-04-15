@@ -1,0 +1,22 @@
+{
+  "document_type": "discharge_medication_bundle",
+  "jurisdiction": "SG",
+  "patient_sync_id": "DEMO-SYNC-00018492",
+  "generated_at_utc": "2026-04-15T04:00:00Z",
+  "discharge_medications": [
+    {
+      "drug_name": "Paracetamol 500mg tablet",
+      "route": "oral",
+      "frequency": "1 to 2 tablets every 6 hours if needed for pain or fever",
+      "duration_days": 7,
+      "counselling_notes": "Do not exceed 4 grams paracetamol in 24 hours across all products."
+    },
+    {
+      "drug_name": "Salbutamol 100mcg inhaler",
+      "route": "inhalation",
+      "frequency": "2 puffs when wheezy, up to every 4 hours",
+      "duration_days": 30,
+      "counselling_notes": "Rinse mouth after use. Seek urgent care if rescue use increases suddenly."
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 FROM alpine:3.20
 
-RUN apk add --no-cache bash shellcheck make findutils
+RUN apk add --no-cache bash shellcheck make findutils jq
 
 WORKDIR /workspace
 COPY . .
 
-RUN chmod +x scripts/*.sh 2>/dev/null || true
+RUN find scripts -type f -name '*.sh' -exec chmod +x {} +
 
 CMD ["make", "ci"]

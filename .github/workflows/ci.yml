@@ -15,7 +15,7 @@ jobs:
       - name: Install shellcheck
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y shellcheck make
+          sudo apt-get install -y shellcheck make jq
 
       - name: Run CI
         run: make ci
